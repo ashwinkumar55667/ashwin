@@ -1,215 +1,421 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>College Portal Login</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
-}
+  :root{
+    --bg-deep: #050b14;
+    --bg-panel: #0a1628;
+    --bg-panel-2: #0d1d33;
+    --accent: #00a8ff;
+    --accent-dim: #0056b3;
+    --text-hi: #e8f1ff;
+    --text-mid: #9db3cc;
+    --text-low: #5a7a9a;
+    --line: rgba(0,168,255,0.14);
+    --success: #37e2a4;
+    --radius: 14px;
+  }
 
-body{
-    height:100vh;
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+
+  body{
+    background: var(--bg-deep);
+    color: var(--text-hi);
+    font-family: 'Inter', sans-serif;
     display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+    min-height:100vh;
     overflow:hidden;
-}
+  }
 
-body::before{
-    content:"";
-    position:absolute;
-    width:450px;
-    height:450px;
-    background:#3b82f6;
-    border-radius:50%;
-    filter:blur(140px);
-    top:-100px;
-    left:-120px;
-    opacity:.4;
-}
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
 
-body::after{
-    content:"";
-    position:absolute;
-    width:400px;
-    height:400px;
-    background:#06b6d4;
-    border-radius:50%;
-    filter:blur(140px);
-    bottom:-120px;
-    right:-120px;
-    opacity:.35;
-}
-
-.login-box{
-    width:390px;
-    backdrop-filter:blur(18px);
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.2);
-    border-radius:25px;
-    padding:40px;
-    text-align:center;
-    color:white;
-    box-shadow:0 15px 45px rgba(0,0,0,.45);
-    z-index:1;
-}
-
-.logo{
-    width:110px;
-    height:110px;
-    object-fit:contain;
-    background:white;
-    border-radius:50%;
-    padding:8px;
-    margin-bottom:15px;
-}
-
-h2{
-    margin-bottom:30px;
-    font-size:28px;
-}
-
-.input-box{
-    margin-bottom:18px;
-    text-align:left;
-}
-
-.input-box label{
-    font-size:14px;
-    display:block;
-    margin-bottom:8px;
-}
-
-.input-box input{
-    width:100%;
-    padding:14px;
-    border:none;
-    outline:none;
-    border-radius:12px;
-    font-size:15px;
-    background:rgba(255,255,255,.12);
-    color:white;
-}
-
-.input-box input::placeholder{
-    color:#ddd;
-}
-
-.options{
+  /* ---------- LEFT: telemetry / signature panel ---------- */
+  .stage{
+    position:relative;
+    flex: 1.15;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(0,168,255,0.10), transparent 55%),
+      linear-gradient(180deg, #060d18 0%, #030710 100%);
     display:flex;
+    flex-direction:column;
     justify-content:space-between;
-    align-items:center;
-    font-size:14px;
-    margin-bottom:22px;
-}
+    padding: 56px 64px;
+    overflow:hidden;
+    border-right: 1px solid var(--line);
+  }
 
-.options a{
-    color:#9bd7ff;
-    text-decoration:none;
-}
+  .grid-overlay{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse at 35% 40%, black 0%, transparent 72%);
+    opacity: 0.55;
+    pointer-events:none;
+  }
 
-.options a:hover{
-    text-decoration:underline;
-}
+  .brand{
+    position:relative; z-index:2;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px 2px rgba(0,168,255,0.7);
+  }
 
-button{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:12px;
-    background:#2563eb;
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-button:hover{
-    background:#1d4ed8;
-    transform:translateY(-2px);
-}
-
-.footer{
-    margin-top:22px;
-    font-size:13px;
-    color:#ddd;
-}
-
-.showpass{
-    margin-top:8px;
-    font-size:13px;
+  .radar-wrap{
+    position:relative; z-index:2;
+    flex:1;
     display:flex;
     align-items:center;
-    gap:5px;
-}
-</style>
+    justify-content:center;
+  }
 
+  .radar{
+    position:relative;
+    width: 340px; height: 340px;
+  }
+  .ring{
+    position:absolute; border-radius:50%;
+    border: 1px solid var(--line);
+    inset: 0;
+  }
+  .ring.r2{ inset: 15%; }
+  .ring.r3{ inset: 32%; }
+  .ring.r4{ inset: 46%; border-color: rgba(0,168,255,0.28); }
+
+  .sweep{
+    position:absolute; inset:0; border-radius:50%;
+    background: conic-gradient(from 0deg, rgba(0,168,255,0.55), transparent 26%, transparent 100%);
+    animation: spin 4.5s linear infinite;
+    -webkit-mask-image: radial-gradient(circle, black 60%, transparent 61%);
+    mask-image: radial-gradient(circle, black 60%, transparent 61%);
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .blip{
+    position:absolute; width:6px; height:6px; border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px 2px rgba(0,168,255,0.8);
+    animation: blink 3s ease-in-out infinite;
+  }
+  .blip.b1{ top: 28%; left: 62%; animation-delay: 0.4s; }
+  .blip.b2{ top: 68%; left: 38%; animation-delay: 1.6s; }
+  .blip.b3{ top: 46%; left: 22%; animation-delay: 2.5s; }
+  @keyframes blink{
+    0%, 100%{ opacity:0.15; transform: scale(0.8); }
+    50%{ opacity:1; transform: scale(1.15); }
+  }
+
+  .core{
+    position:absolute; top:50%; left:50%;
+    width:10px; height:10px; margin:-5px 0 0 -5px;
+    border-radius:50%;
+    background: var(--text-hi);
+    box-shadow: 0 0 0 6px rgba(0,168,255,0.12), 0 0 16px 4px rgba(0,168,255,0.6);
+  }
+
+  .stage-copy{
+    position:relative; z-index:2;
+    max-width: 420px;
+  }
+  .stage-copy h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    margin-bottom: 14px;
+  }
+  .stage-copy p{
+    color: var(--text-mid);
+    font-size: 14.5px;
+    line-height:1.6;
+  }
+  .stage-copy .status-line{
+    margin-top: 22px;
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform:uppercase;
+    color: var(--success);
+  }
+  .status-line .pulse{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--success);
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  /* ---------- RIGHT: auth panel ---------- */
+  .auth{
+    flex: 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 40px;
+    background: var(--bg-deep);
+    position:relative;
+  }
+
+  .card{
+    width:100%;
+    max-width: 380px;
+    padding: 40px 36px 34px;
+    background: linear-gradient(180deg, rgba(13,29,51,0.6), rgba(10,22,40,0.4));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+
+  .card h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight:600;
+    margin-bottom: 6px;
+  }
+  .card .sub{
+    color: var(--text-low);
+    font-size: 13.5px;
+    margin-bottom: 30px;
+  }
+
+  .field{
+    position:relative;
+    margin-bottom: 20px;
+  }
+  .field label{
+    display:block;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-low);
+    margin-bottom: 8px;
+    transition: color .25s ease;
+  }
+  .field.focused label{ color: var(--accent); }
+
+  .field input{
+    width:100%;
+    padding: 13px 14px;
+    background: rgba(5,11,20,0.65);
+    border: 1px solid rgba(0,168,255,0.16);
+    border-radius: 9px;
+    color: var(--text-hi);
+    font-size: 14.5px;
+    font-family:'Inter', sans-serif;
+    outline:none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .field input::placeholder{ color: var(--text-low); }
+  .field input:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,168,255,0.14);
+  }
+
+  .field .trace{
+    position:absolute;
+    left:0; bottom:-1px;
+    height:2px; width:0%;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transition: width .35s ease;
+  }
+  .field.focused .trace{ width:100%; }
+
+  .row-between{
+    display:flex; align-items:center; justify-content:space-between;
+    margin: 4px 0 26px;
+    font-size: 13px;
+  }
+  .remember{
+    display:flex; align-items:center; gap:8px;
+    color: var(--text-mid);
+  }
+  .remember input{ accent-color: var(--accent); width:14px; height:14px; }
+  .row-between a{
+    color: var(--accent);
+    text-decoration:none;
+  }
+  .row-between a:hover{ text-decoration:underline; }
+
+  .submit{
+    width:100%;
+    padding: 13px;
+    border:none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    color:#fff;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size: 14.5px;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .submit:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(0,168,255,0.55);
+  }
+  .submit:active{ transform: translateY(0); }
+  .submit:focus-visible, .field input:focus-visible, .row-between a:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .divider{
+    display:flex; align-items:center; gap:12px;
+    margin: 26px 0 20px;
+    color: var(--text-low);
+    font-size: 12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .divider::before, .divider::after{
+    content:''; flex:1; height:1px; background: var(--line);
+  }
+
+  .alt-auth{
+    display:flex; gap:10px;
+  }
+  .alt-auth button{
+    flex:1;
+    padding: 10px;
+    border-radius:9px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02);
+    color: var(--text-mid);
+    font-size:13px;
+    font-family:'Inter', sans-serif;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .alt-auth button:hover{
+    border-color: var(--accent);
+    color: var(--text-hi);
+    background: rgba(0,168,255,0.06);
+  }
+
+  .footer-note{
+    text-align:center;
+    margin-top: 26px;
+    font-size: 13px;
+    color: var(--text-low);
+  }
+  .footer-note a{ color: var(--accent); text-decoration:none; }
+  .footer-note a:hover{ text-decoration:underline; }
+
+  @media (max-width: 880px){
+    .stage{ display:none; }
+    .auth{ padding: 24px; }
+  }
+</style>
 </head>
 <body>
 
-<div class="login-box">
+  <section class="stage">
+    <div class="grid-overlay"></div>
 
-<img src="logo.png" class="logo">
+    <div class="brand"><span class="dot"></span>SYSTEMS ACCESS</div>
 
-<h2>College Portal</h2>
+    <div class="radar-wrap">
+      <div class="radar">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="ring r4"></div>
+        <div class="sweep"></div>
+        <div class="blip b1"></div>
+        <div class="blip b2"></div>
+        <div class="blip b3"></div>
+        <div class="core"></div>
+      </div>
+    </div>
 
-<form>
+    <div class="stage-copy">
+      <h1>Cleared for approach.</h1>
+      <p>Authenticate to reach your mission dashboard, fleet telemetry, and active flight logs — all in one secure console.</p>
+      <div class="status-line"><span class="pulse"></span> All systems nominal</div>
+    </div>
+  </section>
 
-<div class="input-box">
-<label>Username</label>
-<input type="text" placeholder="Enter your username">
-</div>
+  <section class="auth">
+    <div class="card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to continue to your console.</p>
 
-<div class="input-box">
-<label>Password</label>
-<input type="password" id="password" placeholder="Enter your password">
+      <form id="loginForm" novalidate>
+        <div class="field" id="emailField">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@domain.com" autocomplete="username" required />
+          <div class="trace"></div>
+        </div>
 
-<div class="showpass">
-<input type="checkbox" onclick="togglePassword()">
-<span>Show Password</span>
-</div>
+        <div class="field" id="passField">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••••" autocomplete="current-password" required />
+          <div class="trace"></div>
+        </div>
 
-</div>
+        <div class="row-between">
+          <label class="remember"><input type="checkbox" /> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
 
-<div class="options">
-<label>
-<input type="checkbox">
-Remember Me
-</label>
+        <button type="submit" class="submit">Sign In</button>
+      </form>
 
-<a href="#">Forgot Password?</a>
-</div>
+      <div class="divider">or continue with</div>
+      <div class="alt-auth">
+        <button type="button">Google</button>
+        <button type="button">GitHub</button>
+      </div>
 
-<button type="submit">Sign In</button>
+      <p class="footer-note">No account yet? <a href="#">Request access</a></p>
+    </div>
+  </section>
 
-</form>
+  <script>
+    document.querySelectorAll('.field input').forEach(input => {
+      const field = input.closest('.field');
+      input.addEventListener('focus', () => field.classList.add('focused'));
+      input.addEventListener('blur', () => {
+        if(!input.value) field.classList.remove('focused');
+      });
+    });
 
-<div class="footer">
-© 2026 College ERP Portal
-</div>
-
-</div>
-
-<script>
-function togglePassword(){
-
-var x=document.getElementById("password");
-
-if(x.type==="password"){
-x.type="text";
-}else{
-x.type="password";
-}
-
-}
-</script>
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit');
+      const original = btn.textContent;
+      btn.textContent = 'Authenticating…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+      }, 1400);
+    });
+  </script>
 
 </body>
 </html>
